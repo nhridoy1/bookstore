@@ -21,6 +21,7 @@ export type Database = {
           borrow_address: string | null
           borrow_date: string
           borrow_days: number | null
+          borrow_house_number: string | null
           created_at: string
           desired_days: number | null
           due_date: string
@@ -40,6 +41,7 @@ export type Database = {
           borrow_address?: string | null
           borrow_date?: string
           borrow_days?: number | null
+          borrow_house_number?: string | null
           created_at?: string
           desired_days?: number | null
           due_date?: string
@@ -59,6 +61,7 @@ export type Database = {
           borrow_address?: string | null
           borrow_date?: string
           borrow_days?: number | null
+          borrow_house_number?: string | null
           created_at?: string
           desired_days?: number | null
           due_date?: string

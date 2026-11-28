@@ -674,7 +674,12 @@ function AdminBorrowsTab() {
                 </TableCell>
                 <TableCell>
                   <p>{(b.profiles as any)?.display_name || "Unknown"}</p>
-                  {b.borrow_address && <p className="text-xs text-muted-foreground mt-1">Address: {b.borrow_address}</p>}
+                  {(b.borrow_house_number || b.borrow_address) && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {b.borrow_house_number && <>Building no.: {b.borrow_house_number}{b.borrow_address ? " · " : ""}</>}
+                      {b.borrow_address && <>Address: {b.borrow_address}</>}
+                    </p>
+                  )}
                   {b.user_message && <p className="text-xs text-muted-foreground italic mt-1">"{b.user_message}"</p>}
                 </TableCell>
                 <TableCell className="text-sm">{format(new Date(b.created_at), "MMM d, yyyy")}</TableCell>

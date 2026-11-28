@@ -8,6 +8,13 @@
       "when": 1795841886961,
       "tag": "0000_add_borrow_address",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795842250026,
+      "tag": "0001_separate_borrow_house_number_and_feedback_auth",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1 @@
+ALTER TABLE public.book_borrows ADD COLUMN IF NOT EXISTS borrow_address text;

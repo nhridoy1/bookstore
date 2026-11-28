@@ -27,6 +27,7 @@ export default function BookDetail() {
   const queryClient = useQueryClient();
   const [borrowDialogOpen, setBorrowDialogOpen] = useState(false);
   const [borrowMessage, setBorrowMessage] = useState("");
+  const [borrowAddress, setBorrowAddress] = useState("");
   const [desiredDays, setDesiredDays] = useState("14");
   const [policyAccepted, setPolicyAccepted] = useState(false);
 
@@ -84,6 +85,7 @@ export default function BookDetail() {
         book_id: book.id,
         status: "pending",
         user_message: borrowMessage || null,
+        borrow_address: borrowAddress.trim(),
         desired_days: parseInt(desiredDays) || 14,
       } as any);
       if (error) throw error;
@@ -92,6 +94,7 @@ export default function BookDetail() {
       toast({ title: "Borrow request sent!", description: "Waiting for admin/publisher approval." });
       setBorrowDialogOpen(false);
       setBorrowMessage("");
+      setBorrowAddress("");
       setPolicyAccepted(false);
     },
     onError: (err: Error) => {
@@ -208,6 +211,18 @@ export default function BookDetail() {
               />
             </div>
             <div>
+              <label htmlFor="borrow-address" className="text-sm font-medium">House / building number and address</label>
+              <Input
+                id="borrow-address"
+                value={borrowAddress}
+                onChange={(e) => setBorrowAddress(e.target.value)}
+                placeholder="e.g. 12, Lake Road, Dhaka"
+                maxLength={300}
+                required
+                className="mt-1"
+              />
+            </div>
+            <div>
               <label className="text-sm font-medium">Message (optional)</label>
               <Textarea
                 value={borrowMessage}
@@ -220,7 +235,7 @@ export default function BookDetail() {
             <Button
               className="w-full"
               onClick={() => borrowMutation.mutate()}
-              disabled={!policyAccepted || borrowMutation.isPending}
+              disabled={!policyAccepted || !borrowAddress.trim() || borrowMutation.isPending}
             >
               {borrowMutation.isPending ? "Submitting..." : "Submit Borrow Request"}
             </Button>

@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           approved_at: string | null
           book_id: string
+          borrow_address: string | null
           borrow_date: string
           borrow_days: number | null
           created_at: string
@@ -36,6 +37,7 @@ export type Database = {
         Insert: {
           approved_at?: string | null
           book_id: string
+          borrow_address?: string | null
           borrow_date?: string
           borrow_days?: number | null
           created_at?: string
@@ -54,6 +56,7 @@ export type Database = {
         Update: {
           approved_at?: string | null
           book_id?: string
+          borrow_address?: string | null
           borrow_date?: string
           borrow_days?: number | null
           created_at?: string
